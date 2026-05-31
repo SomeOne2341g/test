@@ -1,14 +1,72 @@
-<html>
-  <head>
-  <meta charset="utf-8">
-  <title> test </title>
-  <style>
-    body {background-color: gray;}
-    p {color: green; text-align: center; font-size: 30px;}
-  </style>
-  </head>
-  <body>
-    <h1> Test </h1>
-    <p> test test </p>
-  </body>
-  </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Server Controller</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #00ffcc;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+        .main-container {
+            background-color: #1e1e1e;
+            display: inline-block;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0, 255, 204, 0.2);
+        }
+        .btn {
+            background: linear-gradient(135deg, #00ffcc, #0099ff);
+            border: none;
+            color: #000000;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(0, 255, 204, 0.3);
+            transition: 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(0, 255, 204, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <h1>NodeMCU Remote Panel</h1>
+        <p>Bypassing CGNAT firewalls 24/7 independently.</p>
+        
+        <button class="btn" onclick="toggleSystem(true)">TRIGGER PIN ON</button>
+        <button class="btn" style="background: #ff3366;" onclick="toggleSystem(false)">TRIGGER PIN OFF</button>
+    </div>
+
+    <script>
+    function toggleSystem(targetState) {
+        console.log("Sending network packet...");
+        
+        fetch("https://api.sinric.pro/v1/actions/device", {
+            method: "POST",
+            headers: { 
+                "Content-Type": "application/json",
+                "Authorization": "Bearer YOUR_SINRIC_APP_KEY_HERE" 
+            },
+            body: JSON.stringify({
+                "deviceId": "YOUR_SINRIC_DEVICE_ID_HERE",
+                "action": "setPowerState",
+                "value": { "state": targetState ? "On" : "Off" }
+            })
+        })
+        .then(res => console.log("Signal pushed successfully!"))
+        .catch(err => console.error("Network error:", err));
+    }
+    </script>
+
+</body>
+</html>
